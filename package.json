@@ -1,0 +1,29 @@
+{
+  "name": "my-ellington",
+  "private": true,
+  "version": "0.1.0",
+  "description": "myEllington — a community app for Ellington, Connecticut",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "fetch:events": "node scripts/fetch-events.mjs",
+    "build": "tsc --noEmit -p . && vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

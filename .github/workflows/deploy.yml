@@ -1,0 +1,54 @@
+name: Build and deploy
+
+# Builds the app, refreshes the event calendar and publishes to GitHub Pages.
+# The schedule re-runs it every few hours so the calendar stays current.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Refresh events
+        run: npm run fetch:events
+        continue-on-error: true # keep the committed copy if every feed is down
+      - name: Build
+        run: npm run build
+        env:
+          # Served from https://<owner>.github.io/<repo>/. Use "/" with a custom domain.
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
