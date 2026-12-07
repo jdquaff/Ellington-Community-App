@@ -23,7 +23,9 @@ export function writeJson(key: string, value: unknown) {
 /** useState that persists to localStorage. */
 export function useStoredState<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => readJson(key, initial));
-  useEffect(() => writeJson(key, value), [key, value]);
+  useEffect(() => {
+    writeJson(key, value);
+  }, [key, value]);
   const reset = useCallback(() => setValue(initial), [initial]);
   return [value, setValue, reset] as const;
 }

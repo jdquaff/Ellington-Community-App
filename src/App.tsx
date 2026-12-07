@@ -32,7 +32,9 @@ export default function App() {
     document.title = title ? `${title} · ${name}` : `${name} — Ellington, Connecticut`;
   }, [title, name]);
 
-  useEffect(() => window.scrollTo(0, 0), [title]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [title]);
 
   return (
     <div className="app">
