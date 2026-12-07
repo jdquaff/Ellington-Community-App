@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { DatedEventList, upcoming } from '../components/EventList';
 import { LinkList } from '../components/LinkList';
-import { BOARDS, ONLINE_SERVICES, TOWN_INFO } from '../data/links';
+import { NewsList } from '../components/NewsList';
+import { BOARDS, ONLINE_SERVICES, TOWN_INFO, TOWN_NEWS } from '../data/links';
 import { useEvents } from '../lib/events';
+import { useNews } from '../lib/news';
 
 const SHOW_MEETINGS = 12;
 
@@ -36,6 +38,26 @@ function OfficeHours() {
   );
 }
 
+const SHOW_NEWS = 5;
+
+/** The latest posts from the Town's news board. */
+function TownNews() {
+  const { feed, error } = useNews();
+  return (
+    <section className="card">
+      <h2 className="card-title">Town news</h2>
+      {feed ? (
+        <NewsList items={feed.items.slice(0, SHOW_NEWS)} />
+      ) : (
+        <p className="muted pad">{error ? 'Town news couldn’t be loaded right now.' : 'Loading town news…'}</p>
+      )}
+      <a href={TOWN_NEWS.href} target="_blank" rel="noreferrer" className="see-all">
+        {TOWN_NEWS.title}
+      </a>
+    </section>
+  );
+}
+
 export default function TownHallPage() {
   return (
     <div className="stack">
@@ -54,6 +76,8 @@ export default function TownHallPage() {
       </section>
 
       <OfficeHours />
+
+      <TownNews />
 
       <section className="card">
         <h2 className="card-title">Do it online</h2>

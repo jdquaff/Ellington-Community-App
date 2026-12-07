@@ -30,6 +30,7 @@ const PATHS: Record<string, string> = {
   quiz: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
   home: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
   refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6',
+  news: 'M5 5h11v14H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1zM16 9h3a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-2M7.5 9h5M7.5 12.5h5M7.5 16h3',
 };
 
 export function Icon({ name, size = 20, strokeWidth = 2, className }: { name: keyof typeof PATHS | string; size?: number; strokeWidth?: number; className?: string }) {

@@ -5,6 +5,7 @@ import { Tiles } from '../components/Tiles';
 import { WeatherCard } from '../components/WeatherCard';
 import { addDays, todayKey } from '../lib/dates';
 import { eventsByDay, useEvents } from '../lib/events';
+import { isFresh, useNews } from '../lib/news';
 import { directionsUrl, placeOfTheDay } from '../data/places';
 
 function TodayCard() {
@@ -42,6 +43,21 @@ function TodayCard() {
   );
 }
 
+/** The newest town news post, shown only in the week after it's published. */
+function NewsBanner() {
+  const { feed } = useNews();
+  const latest = feed?.items[0];
+  if (!latest || !isFresh(latest)) return null;
+  return (
+    <a className="news-banner" href={latest.url} target="_blank" rel="noreferrer">
+      <Icon name="news" size={18} />
+      <span className="news-banner-label">Town news</span>
+      <span className="news-banner-title">{latest.title}</span>
+      <Icon name="chevron-right" size={16} />
+    </a>
+  );
+}
+
 function SpotCard() {
   const place = placeOfTheDay();
   return (
@@ -76,6 +92,7 @@ export default function Home() {
   return (
     <div className="stack">
       <WeatherCard />
+      <NewsBanner />
       <Tiles />
       <TodayCard />
       <SpotCard />
