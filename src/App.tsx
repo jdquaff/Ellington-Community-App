@@ -11,21 +11,22 @@ import OutdoorsPage from './pages/Outdoors';
 import SchoolsPage from './pages/Schools';
 import AboutPage from './pages/About';
 import NotFound from './pages/NotFound';
-import { SECTIONS } from './sections';
+import { ROUTE_LIST, type RoutePath } from './sections';
 
-const ELEMENTS: Record<(typeof SECTIONS)[number]['path'], JSX.Element> = {
+// One element per route in routes.json; adding a route there without a page here fails the type check.
+const ELEMENTS: Record<RoutePath, JSX.Element> = {
   '/calendar': <CalendarPage />,
   '/explore': <ExplorePage />,
   '/town-hall': <TownHallPage />,
   '/schools': <SchoolsPage />,
   '/contacts': <ContactsPage />,
   '/outdoors': <OutdoorsPage />,
+  '/about': <AboutPage />,
 };
 
 export default function App() {
   const { pathname } = useLocation();
-  const page = SECTIONS.find((p) => pathname.startsWith(p.path));
-  const title = page?.title ?? (pathname.startsWith('/about') ? 'About' : undefined);
+  const title = ROUTE_LIST.find((r) => pathname.startsWith(r.path))?.title;
   const { name } = useBrand();
 
   useEffect(() => {
@@ -42,10 +43,9 @@ export default function App() {
       <main className="main">
         <Routes>
           <Route path="/" element={<Home />} />
-          {SECTIONS.map((p) => (
-            <Route key={p.path} path={p.path} element={ELEMENTS[p.path]} />
+          {ROUTE_LIST.map((r) => (
+            <Route key={r.path} path={r.path} element={ELEMENTS[r.path]} />
           ))}
-          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

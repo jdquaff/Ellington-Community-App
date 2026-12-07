@@ -83,10 +83,18 @@ host works the same way, for example Netlify or Cloudflare Pages:
 - Build command: `npm run fetch:events; npm run build`
 - Output directory: `dist`
 - Environment variable `BASE_PATH=/` (the default)
+- Environment variable `SITE_URL` set to the site's full address, e.g.
+  `https://ellingtonhub.org/`, so shared links get a preview image
 - Set up a scheduled rebuild (a "build hook" called on a timer) so events stay
   current.
 
 To use a custom domain such as `ellingtonhub.org`, build with `BASE_PATH=/`.
+
+After the build, `scripts/postbuild.mjs` writes a copy of the app shell for
+every page (`calendar.html`, `town-hall.html`, …) with its own title,
+description and link-preview tags, so deep links such as `/calendar` answer
+with HTTP 200. Page titles and descriptions live in `src/routes.json`; the app
+reads the same file. `404.html` is kept for unknown paths.
 
 ## Keeping the information accurate
 
