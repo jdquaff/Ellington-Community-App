@@ -12,7 +12,7 @@ static host, and works offline once it has been opened.
 | Section | What it does | Where the data comes from |
 |---|---|---|
 | **Home** | Weather (now, +4h, +12h, tomorrow, 5-day), NWS weather alerts, today's events, a daily "get outside" spot | National Weather Service API; `public/data/events.json`; `src/data/places.ts` |
-| **Calendar** | Week and month views; filters for Library, Schools, Meetings, Town and Kids & family; event details; "Add to my calendar" (.ics) | Town & Community Calendar (ellington-ct.gov iCal feed), Hall Memorial Library (LibCal iCal feed), Ellington Public Schools calendars, Board of Education |
+| **Calendar** | Week and month views; filters for Library, Schools, Meetings, Town, Parks & Rec and Kids & family; event details; "Add to my calendar" (.ics). A **Programs** tab lists Parks & Recreation programs with dates, ages, fees and registration status (open, spots left, full), with filters for kids, adults and open registration | Town & Community Calendar (ellington-ct.gov iCal feed), Hall Memorial Library (LibCal iCal feed), Ellington Recreation Department's ActiveNet catalog, Ellington Public Schools calendars, Board of Education |
 | **Explore** | "Ellington Passport": check in at landmarks using your phone's location to collect stamps. Also a daily figure from local history, a 7-question quiz and badges. Progress is saved on the device | `src/data/explore.ts` |
 | **Town Hall** | Upcoming public meetings (town boards and Board of Education), town office closures, online services (taxes, land records, permits), boards & commissions | `src/data/links.ts` + Town and school calendars |
 | **Schools** | School events for the next two weeks, every school with call/website buttons, district links | School calendars; `src/data/contacts.ts` |
@@ -25,7 +25,7 @@ Requires Node 20 or newer.
 
 ```bash
 npm install
-npm run fetch:events   # pull the latest events into public/data/events.json
+npm run fetch:events   # pull the latest events and programs into public/data/
 npm run dev            # http://localhost:5173
 ```
 
@@ -54,9 +54,16 @@ meeting (board, commission, committee, hearing…) to the Meetings filter, and t
 fetcher turns "CANCELED" or "CHANGED" in a title into a Cancelled or Updated
 label.
 
+Parks & Recreation programs come from the department's public ActiveNet
+catalog (the `activenet` source type). The fetcher writes every current program
+to `public/data/programs.json` for the Programs tab. Most schedules there are
+typed as free text, so the calendar only gets dates it can read reliably: a
+one-day program on its date, and a multi-week program's first session, marked
+"Starts". The program's full schedule is shown in its details. Programs that
+have ended, and monthly preschool tuition entries, are left out.
+
 Feeds worth adding next:
 
-- **Parks & Recreation** programs (registration runs through ActiveNet).
 - **Northern Connecticut Land Trust** walks (northernctlandtrust.org/events).
 
 ## Deploying
@@ -96,7 +103,7 @@ tracker) to add a "Send a correction" link to the About page.
 
 ```
 scripts/            event feed fetcher (runs at build time)
-public/data/        events.json produced by the fetcher
+public/data/        events.json and programs.json produced by the fetcher
 public/sw.js        service worker (offline support)
 src/config.ts       town name, coordinates, weather grid
 src/data/           contacts, places, explore game, links: edit these to update content

@@ -2,6 +2,8 @@
 //
 // type "ics"     — any iCalendar feed (LibCal, Google Calendar, CivicPlus, …)
 // type "schools-api" — the JSON calendar API behind ellingtonpublicschools.org
+// type "activenet" — a recreation department's public ActiveNet catalog; also
+//   writes public/data/programs.json for the Programs view
 //
 // group: which filter chip the events appear under in the app
 //   library | schools | meetings | town | community
@@ -36,6 +38,18 @@ export const SOURCES = [
     classify: [[/\b(meeting|hearing|commission|committee|board|council|agency|authority|referendum|trustees|wpca)\b/i, 'meetings']],
     // The feed keeps the words of the agenda link but not the link itself.
     dropFromDescription: [/^\s*view (the )?agenda( here)?\.?\s*$/gim],
+  },
+  {
+    // Ellington Recreation Department programs (registration catalog).
+    id: 'rec',
+    name: 'Parks & Recreation',
+    group: 'recreation',
+    type: 'activenet',
+    org: 'ellingtonrec',
+    link: 'https://apm.activecommunities.com/ellingtonrec/Activity_Search',
+    linkLabel: 'Details & registration',
+    // Monthly preschool tuition bills are listed like programs but aren't events.
+    excludeNames: [/tuition/i],
   },
   {
     id: 'boe',

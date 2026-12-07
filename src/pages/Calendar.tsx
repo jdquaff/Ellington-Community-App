@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { EventDetails, EventRow } from '../components/EventList';
 import { Icon } from '../components/Icon';
 import { addDays, formatDay, keyToDate, relativeDayLabel, startOfWeek, todayKey } from '../lib/dates';
+import { PROGRAM_FILTERS, ProgramsView, type ProgramFilterId } from './Programs';
 import { eventsByDay, GROUP_LABELS, groupOf, isKidFriendly, useEvents, type EventFeed, type TownEvent } from '../lib/events';
 
 const FILTERS = [
@@ -11,6 +12,7 @@ const FILTERS = [
   { id: 'schools', label: 'Schools' },
   { id: 'meetings', label: 'Meetings' },
   { id: 'town', label: 'Town' },
+  { id: 'recreation', label: 'Parks & Rec' },
   { id: 'kids', label: 'Kids & family' },
 ] as const;
 type FilterId = (typeof FILTERS)[number]['id'];
@@ -27,7 +29,9 @@ export default function CalendarPage() {
   const [open, setOpen] = useState<TownEvent | null>(null);
 
   const today = todayKey();
-  const view = params.get('view') === 'month' ? 'month' : 'week';
+  const viewParam = params.get('view');
+  const view = viewParam === 'month' || viewParam === 'programs' ? viewParam : 'week';
+  const programFilter = (PROGRAM_FILTERS.find((f) => f.id === params.get('who'))?.id ?? 'all') as ProgramFilterId;
   const filter = (FILTERS.find((f) => f.id === params.get('filter'))?.id ?? 'all') as FilterId;
   const selected = params.get('day'); // a single chosen day, or null for "whole week"
   const anchor = params.get('from') ?? selected ?? today;
@@ -39,6 +43,27 @@ export default function CalendarPage() {
   };
 
   const byDay = useMemo(() => (feed ? eventsByDay(applyFilter(feed, filter)) : new Map<string, TownEvent[]>()), [feed, filter]);
+
+  const viewTabs = (
+    <div className="toolbar">
+      <div className="segmented" role="tablist" aria-label="Calendar view">
+        {(['week', 'month', 'programs'] as const).map((v) => (
+          <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => update({ view: v === 'week' ? null : v, day: null })}>
+            {v === 'week' ? 'Week' : v === 'month' ? 'Month' : 'Programs'}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  if (view === 'programs') {
+    return (
+      <div className="stack">
+        {viewTabs}
+        <ProgramsView filter={programFilter} onFilter={(f) => update({ who: f === 'all' ? null : f })} />
+      </div>
+    );
+  }
 
   if (error) return <p className="card pad">The calendar couldn’t be loaded. Check your connection and try again.</p>;
   if (!feed) return <p className="card pad muted">Loading the calendar…</p>;
@@ -55,15 +80,7 @@ export default function CalendarPage() {
 
   return (
     <div className="stack">
-      <div className="toolbar">
-        <div className="segmented" role="tablist" aria-label="Calendar view">
-          {(['week', 'month'] as const).map((v) => (
-            <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => update({ view: v === 'week' ? null : v, day: null })}>
-              {v === 'week' ? 'Week' : 'Month'}
-            </button>
-          ))}
-        </div>
-      </div>
+      {viewTabs}
 
       <div className="chips scroll-x" role="group" aria-label="Filter events">
         {FILTERS.map((f) => (

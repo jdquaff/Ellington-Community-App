@@ -1,6 +1,6 @@
 // myEllington service worker: makes the app open offline and load fast.
 // - Page navigations: network first, fall back to the cached app shell.
-// - Calendar data: network first, fall back to the last copy.
+// - Calendar and program data: network first, fall back to the last copy.
 // - Built assets (hashed file names) and icons: cache first.
 const CACHE = 'myellington-v1';
 const SCOPE = self.registration.scope;
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     event.respondWith(networkFirst(req, SHELL));
-  } else if (url.pathname.endsWith('/data/events.json')) {
+  } else if (url.pathname.includes('/data/')) {
     event.respondWith(networkFirst(req));
   } else if (url.pathname.includes('/assets/') || url.pathname.includes('/icons/')) {
     event.respondWith(cacheFirst(req));

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { addDays, dayKey, formatTime } from './dates';
 
-export type EventGroup = 'library' | 'schools' | 'meetings' | 'town' | 'community';
+export type EventGroup = 'library' | 'schools' | 'meetings' | 'town' | 'recreation' | 'community';
 
 export type TownEvent = {
   id: string;
@@ -92,6 +92,7 @@ export const GROUP_LABELS: Record<EventGroup, string> = {
   schools: 'Schools',
   meetings: 'Meetings',
   town: 'Town',
+  recreation: 'Parks & Rec',
   community: 'Community',
 };
 
@@ -99,7 +100,10 @@ export function groupOf(feed: EventFeed, e: TownEvent): EventGroup {
   return e.group ?? feed.sources.find((s) => s.id === e.source)?.group ?? 'town';
 }
 
-const KID_TAGS = ['Children', 'Teen', 'Family/All Ages'];
+const KID_TAGS = ['Children', 'Teen', 'Family/All Ages', 'Youth'];
+
+/** Tags the fetcher adds for display logic rather than as topics. */
+export const MARKER_TAGS = ['Starts', 'Updated'];
 export const isKidFriendly = (e: TownEvent) => e.tags.some((t) => KID_TAGS.includes(t));
 
 /** Builds a one-event .ics file so people can add it to their own calendar. */

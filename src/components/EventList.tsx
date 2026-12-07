@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { addDays, formatDay, formatTime, relativeDayLabel, todayKey } from '../lib/dates';
-import { compareEvents, eventDays, groupOf, icsFor, timeLabel, type EventFeed, type EventGroup, type TownEvent } from '../lib/events';
+import { compareEvents, eventDays, groupOf, icsFor, MARKER_TAGS, timeLabel, type EventFeed, type EventGroup, type TownEvent } from '../lib/events';
 import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 
@@ -27,6 +27,7 @@ export function EventRow({ e, feed, onOpen, note }: { e: TownEvent; feed: EventF
           <span className="event-title">
             {e.status === 'cancelled' && <span className="flag flag-cancelled">Cancelled</span>}
             {e.tags.includes('Updated') && <span className="flag">Updated</span>}
+            {e.tags.includes('Starts') && <span className="flag flag-starts">Starts</span>}
             <span className="event-title-text">{e.title}</span>
           </span>
           <span className="event-meta">{metaLine(e, src?.name)}</span>
@@ -40,6 +41,7 @@ export function EventRow({ e, feed, onOpen, note }: { e: TownEvent; feed: EventF
 export function EventDetails({ e, feed, onClose }: { e: TownEvent | null; feed: EventFeed; onClose: () => void }) {
   if (!e) return null;
   const src = sourceOf(feed, e);
+  const topics = e.tags.filter((t) => !MARKER_TAGS.includes(t));
   const dayLabel = e.allDay
     ? formatDay(e.start, { weekday: 'long', month: 'long', day: 'numeric' }) +
       (e.end && e.end !== e.start ? ` – ${formatDay(e.end, { weekday: 'long', month: 'long', day: 'numeric' })}` : '')
@@ -57,6 +59,7 @@ export function EventDetails({ e, feed, onClose }: { e: TownEvent | null; feed: 
   return (
     <Sheet open onClose={onClose} title={e.title}>
       {e.status === 'cancelled' && <p className="badge badge-warn">Cancelled</p>}
+      {e.tags.includes('Starts') && <p className="muted small sheet-note">First session of a multi-week program. The full schedule is below.</p>}
       <dl className="facts">
         <div>
           <dt>
@@ -83,7 +86,7 @@ export function EventDetails({ e, feed, onClose }: { e: TownEvent | null; feed: 
             </dt>
             <dd>
               {src.name}
-              {e.tags.length > 0 && <span className="muted"> · {e.tags.join(', ')}</span>}
+              {topics.length > 0 && <span className="muted"> · {topics.join(', ')}</span>}
             </dd>
           </div>
         )}
