@@ -12,6 +12,11 @@ export const ONLINE_SERVICES: LinkItem[] = [
   { title: 'Contact a department', href: `${T}/i-want-to/contact-a-department`, icon: 'phone' },
 ];
 
+export const JOBS: LinkItem[] = [
+  { title: 'Town of Ellington jobs', detail: 'Job opportunities with the Town', href: `${T}/departments-and-services/human-resources/job-opportunities`, icon: 'landmark' },
+  { title: 'Ellington Public Schools jobs', detail: 'Job openings (AppliTrack)', href: 'https://www.applitrack.com/ellington/onlineapp/', icon: 'school' },
+];
+
 /** Every post on the Town's news board (the app shows the latest few). */
 export const TOWN_NEWS: LinkItem = { title: 'All town news', href: `${T}/our-community/news` };
 

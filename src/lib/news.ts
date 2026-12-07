@@ -42,6 +42,12 @@ export function useNews() {
   return state;
 }
 
+/**
+ * Posts about job openings. "Hiring of …" posts announce someone the Town has
+ * hired, so they don't count.
+ */
+export const isJobPost = (n: NewsItem) => /\b(hiring|jobs?|positions?|vacanc(y|ies)|employment)\b/i.test(n.title) && !/\bhiring of\b/i.test(n.title);
+
 /** Whether an item was published within the last `days` days. */
 export const isFresh = (n: NewsItem, days = 7) => Date.now() - Date.parse(n.published) < days * 864e5;
 
