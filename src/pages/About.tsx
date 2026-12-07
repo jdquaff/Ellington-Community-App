@@ -1,15 +1,41 @@
 import { Link } from 'react-router-dom';
 import { TOWN } from '../config';
+import { brandFor, setSmellington, useBrand } from '../lib/brand';
 import { useEvents } from '../lib/events';
 
 export default function AboutPage() {
   const { feed } = useEvents();
+  const brand = useBrand();
   return (
     <div className="stack">
+      <section className="card pad prose" id="settings">
+        <h2>Settings</h2>
+        <div className="setting">
+          <img src={brandFor(true).icon} alt="" width={44} height={44} />
+          <div className="setting-text">
+            <h3 id="smellington-label">Smellington mode</h3>
+            <p className="muted small">Swaps the barn for a cow and renames the app SmellingtonHub. For anyone who knows what Ellington smells like in spring.</p>
+          </div>
+          <button
+            role="switch"
+            aria-checked={brand.smellington}
+            aria-labelledby="smellington-label"
+            className={`switch${brand.smellington ? ' on' : ''}`}
+            onClick={() => setSmellington(!brand.smellington)}
+          >
+            <span />
+          </button>
+        </div>
+        <p className="muted small">
+          Already added the app to your home screen? Your phone keeps the icon and name it had when you added it. To change them there, remove the app
+          from your home screen and add it again.
+        </p>
+      </section>
+
       <section className="card pad prose">
-        <h2>About myEllington</h2>
+        <h2>About {brand.name}</h2>
         <p>
-          myEllington gathers what’s happening around Ellington, Connecticut — library programs, school events, public meetings, trails, town
+          {brand.name} gathers what’s happening around Ellington, Connecticut — library programs, school events, public meetings, trails, town
           contacts and a little local history — into one place you can keep on your phone’s home screen.
         </p>
         <p>

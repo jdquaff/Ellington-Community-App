@@ -110,7 +110,7 @@ export const isKidFriendly = (e: TownEvent) => e.tags.some((t) => KID_TAGS.inclu
 export function icsFor(e: TownEvent): string {
   const stamp = (iso: string) => iso.replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//myEllington//EN', 'BEGIN:VEVENT', `UID:${e.id}@myellington`];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EllingtonHub//EN', 'BEGIN:VEVENT', `UID:${e.id}@ellingtonhub`];
   lines.push(`DTSTAMP:${stamp(new Date().toISOString())}`);
   if (e.allDay) {
     lines.push(`DTSTART;VALUE=DATE:${e.start.replace(/-/g, '')}`);

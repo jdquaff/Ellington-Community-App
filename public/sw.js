@@ -1,8 +1,8 @@
-// myEllington service worker: makes the app open offline and load fast.
+// EllingtonHub service worker: makes the app open offline and load fast.
 // - Page navigations: network first, fall back to the cached app shell.
 // - Calendar and program data: network first, fall back to the last copy.
 // - Built assets (hashed file names) and icons: cache first.
-const CACHE = 'myellington-v1';
+const CACHE = 'ellingtonhub-v1';
 const SCOPE = self.registration.scope;
 const SHELL = SCOPE; // index.html served at the scope root
 

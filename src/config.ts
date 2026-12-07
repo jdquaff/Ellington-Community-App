@@ -3,7 +3,7 @@
 export const TOWN = {
   name: 'Ellington',
   state: 'Connecticut',
-  appName: 'myEllington',
+  appName: 'EllingtonHub',
   // Town Hall, 55 Main Street (used for weather and distances)
   lat: 41.90389,
   lon: -72.46756,

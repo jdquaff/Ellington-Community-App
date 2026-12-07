@@ -1,4 +1,4 @@
-// Public calendars that feed the myEllington calendar.
+// Public calendars that feed the EllingtonHub calendar.
 //
 // type "ics"     — any iCalendar feed (LibCal, Google Calendar, CivicPlus, …)
 // type "schools-api" — the JSON calendar API behind ellingtonpublicschools.org

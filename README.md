@@ -1,4 +1,4 @@
-# myEllington
+# EllingtonHub
 
 A community app for **Ellington, Connecticut**: today's events, weather, trails,
 town contacts, school info and a local-history game, in one place that residents
@@ -18,6 +18,7 @@ static host, and works offline once it has been opened.
 | **Schools** | School events for the next two weeks, every school with call/website buttons, district links | School calendars; `src/data/contacts.ts` |
 | **Contacts** | Emergency, Town Hall, schools and community numbers, with search and one-tap call/email/map/web | `src/data/contacts.ts` |
 | **Outdoors** | Town trails, land trust preserves, state forests and Crystal Lake, with directions and trail maps | `src/data/places.ts` |
+| **About & settings** | Privacy notes, data sources, and **Smellington mode**: an optional switch that changes the icon to a cow and the name to SmellingtonHub (in the app, the browser tab, and on the home screen if it's switched on before the app is added there) | `src/lib/brand.ts`, `public/manifest-smellington.webmanifest`, `public/icons/cow*` |
 
 ## Run it locally
 
@@ -85,7 +86,7 @@ host works the same way, for example Netlify or Cloudflare Pages:
 - Set up a scheduled rebuild (a "build hook" called on a timer) so events stay
   current.
 
-To use a custom domain such as `myellington.org`, build with `BASE_PATH=/`.
+To use a custom domain such as `ellingtonhub.org`, build with `BASE_PATH=/`.
 
 ## Keeping the information accurate
 
@@ -121,5 +122,5 @@ src/pages/          one file per section
 
 ---
 
-myEllington is an independent community project. It is not affiliated with or
+EllingtonHub is an independent community project. It is not affiliated with or
 endorsed by the Town of Ellington.

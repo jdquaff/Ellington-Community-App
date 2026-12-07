@@ -15,7 +15,7 @@ import { SOURCES } from './event-sources.mjs';
 const TZ = 'America/New_York';
 const DAYS_BACK = 1;
 const DAYS_AHEAD = 120;
-const UA = 'myEllington community calendar';
+const UA = 'EllingtonHub community calendar';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outFile = resolve(root, 'public/data/events.json');

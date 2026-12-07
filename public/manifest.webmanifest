@@ -1,6 +1,6 @@
 {
-  "name": "myEllington",
-  "short_name": "myEllington",
+  "name": "EllingtonHub",
+  "short_name": "EllingtonHub",
   "description": "Events, trails, town contacts and local history for Ellington, Connecticut.",
   "start_url": ".",
   "scope": ".",

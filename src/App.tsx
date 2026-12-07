@@ -1,6 +1,7 @@
 import { useEffect, type JSX } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
+import { useBrand } from './lib/brand';
 import Home from './pages/Home';
 import CalendarPage from './pages/Calendar';
 import ExplorePage from './pages/Explore';
@@ -25,11 +26,13 @@ export default function App() {
   const { pathname } = useLocation();
   const page = SECTIONS.find((p) => pathname.startsWith(p.path));
   const title = page?.title ?? (pathname.startsWith('/about') ? 'About' : undefined);
+  const { name } = useBrand();
 
   useEffect(() => {
-    document.title = title ? `${title} · myEllington` : 'myEllington — Ellington, Connecticut';
-    window.scrollTo(0, 0);
-  }, [title]);
+    document.title = title ? `${title} · ${name}` : `${name} — Ellington, Connecticut`;
+  }, [title, name]);
+
+  useEffect(() => window.scrollTo(0, 0), [title]);
 
   return (
     <div className="app">

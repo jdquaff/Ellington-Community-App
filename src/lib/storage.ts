@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
+// Kept from the app's first name (myEllington) so saved stamps and settings carry over.
 const PREFIX = 'myellington:';
 
 export function readJson<T>(key: string, fallback: T): T {

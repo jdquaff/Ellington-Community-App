@@ -1,4 +1,4 @@
-/* myEllington — mobile-first styles. One column, max ~520px wide. */
+/* EllingtonHub — mobile-first styles. One column, max ~520px wide. */
 
 :root {
   --bg: #f5f1e8;
@@ -106,7 +106,7 @@ button {
   letter-spacing: -0.01em;
   color: var(--brand);
 }
-.brand-my {
+.brand-hub {
   color: var(--accent);
   font-weight: 600;
 }
@@ -1248,4 +1248,54 @@ button {
   display: block;
   white-space: pre-line;
   font-size: 0.9rem;
+}
+
+/* Settings */
+.setting {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.setting img {
+  border-radius: 10px;
+}
+.setting-text h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.setting-text p {
+  margin: 2px 0 0;
+}
+.switch {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #cfc8b8;
+  transition: background 0.15s;
+}
+.switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  transition: transform 0.15s;
+}
+.switch.on {
+  background: var(--ok);
+}
+.switch.on span {
+  transform: translateX(20px);
+}
+.switch:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }

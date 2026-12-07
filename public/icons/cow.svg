@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SmellingtonHub">
+  <rect width="64" height="64" rx="14" fill="#cfe3e6"/>
+  <path d="M0 46 Q16 40 32 44 T64 42 V64 H0Z" fill="#7fae6a"/>
+  <path d="M0 52 Q20 47 40 51 T64 50 V64 H0Z" fill="#5f8f4e"/>
+  <g fill="none" stroke="#7a8f3a" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+    <path d="M9 19 q-2.5 -3 0 -6 t0 -6"/>
+    <path d="M55 19 q2.5 -3 0 -6 t0 -6"/>
+  </g>
+  <path d="M22 17 q-4 -1 -5 -6 q4 1 7 4Z" fill="#efe4c8" stroke="#2b2f33" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M42 17 q4 -1 5 -6 q-4 1 -7 4Z" fill="#efe4c8" stroke="#2b2f33" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="14" cy="25" rx="7.5" ry="4" transform="rotate(-18 14 25)" fill="#fffdf8" stroke="#2b2f33" stroke-width="1.4"/>
+  <ellipse cx="14.6" cy="25.2" rx="4.4" ry="2" transform="rotate(-18 14.6 25.2)" fill="#f2b8b5"/>
+  <ellipse cx="50" cy="25" rx="7.5" ry="4" transform="rotate(18 50 25)" fill="#fffdf8" stroke="#2b2f33" stroke-width="1.4"/>
+  <ellipse cx="49.4" cy="25.2" rx="4.4" ry="2" transform="rotate(18 49.4 25.2)" fill="#f2b8b5"/>
+  <clipPath id="head"><path d="M32 14 C43 14 46 20 46 28 C46 36 44 40 44 44 H20 C20 40 18 36 18 28 C18 20 21 14 32 14Z"/></clipPath>
+  <path d="M32 14 C43 14 46 20 46 28 C46 36 44 40 44 44 H20 C20 40 18 36 18 28 C18 20 21 14 32 14Z" fill="#fffdf8"/>
+  <g clip-path="url(#head)" fill="#2b2f33">
+    <path d="M17 22 C21 18 27 20 28 25 C29 31 24 34 20 33 C17 32 16 26 17 22Z"/>
+    <path d="M36 13 C40 12 47 14 47 19 C45 22 40 21 38 19 C36 17 34 15 36 13Z"/>
+  </g>
+  <path d="M32 14 C43 14 46 20 46 28 C46 36 44 40 44 44 H20 C20 40 18 36 18 28 C18 20 21 14 32 14Z" fill="none" stroke="#2b2f33" stroke-width="1.5"/>
+  <circle cx="25.5" cy="29" r="2.4" fill="#fffdf8"/>
+  <circle cx="25.5" cy="29.3" r="1.9" fill="#1d2a33"/>
+  <circle cx="38.5" cy="29.3" r="1.9" fill="#1d2a33"/>
+  <circle cx="26.1" cy="28.6" r=".6" fill="#fff"/>
+  <circle cx="39.1" cy="28.6" r=".6" fill="#fff"/>
+  <ellipse cx="32" cy="43" rx="13.5" ry="8.5" fill="#f2b8b5" stroke="#2b2f33" stroke-width="1.5"/>
+  <ellipse cx="27" cy="42" rx="2" ry="2.8" fill="#b4646a"/>
+  <ellipse cx="37" cy="42" rx="2" ry="2.8" fill="#b4646a"/>
+  <path d="M28.5 47.5 q3.5 2 7 0" fill="none" stroke="#8a4a50" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

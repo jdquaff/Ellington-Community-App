@@ -1,8 +1,8 @@
 {
-  "name": "my-ellington",
+  "name": "ellington-hub",
   "private": true,
   "version": "0.1.0",
-  "description": "myEllington — a community app for Ellington, Connecticut",
+  "description": "EllingtonHub — a community app for Ellington, Connecticut",
   "type": "module",
   "scripts": {
     "dev": "vite",
