@@ -1,7 +1,7 @@
 // Phone numbers and addresses gathered December 2026 from ellington-ct.gov,
 // ellingtonpublicschools.org, the Connecticut State Police and the library.
-// Entries marked `verify` came from third-party directories: confirm them with
-// the Town before a public launch.
+// Numbers that came only from third-party directories were confirmed locally
+// in December 2026.
 
 export type Contact = {
   name: string;
@@ -10,7 +10,6 @@ export type Contact = {
   email?: string;
   web?: string;
   address?: string;
-  verify?: boolean;
 };
 
 export type ContactGroup = {
@@ -35,7 +34,6 @@ export const CONTACT_GROUPS: ContactGroup[] = [
         detail: 'Routine police business',
         phone: '860-875-1522',
         address: '33 Arbor Way',
-        verify: true,
       },
       {
         name: 'State Police Troop C (Tolland)',
@@ -58,8 +56,8 @@ export const CONTACT_GROUPS: ContactGroup[] = [
       { name: 'Human Services', phone: '860-870-3128', web: 'https://www.ellington-ct.gov/government/boards-commissions/human-services-commission' },
       { name: 'Planning Department', phone: '860-870-3120', address: TOWN_HALL, web: 'https://www.ellington-ct.gov/government/boards-commissions/planning-and-zoning-commission' },
       { name: 'Public Works', phone: '860-870-3140', web: 'https://www.ellington-ct.gov/departments-and-services/public-works/dpw' },
-      { name: 'Tax & Revenue Collector', phone: '860-870-3113', address: TOWN_HALL, web: 'https://www.ellington-ct.gov/departments-and-services/tax-revenue-collector/online-tax-payments', verify: true },
-      { name: 'Town Clerk', phone: '860-870-3105', address: TOWN_HALL, web: 'https://www.ellington-ct.gov/departments-and-services/town-clerk', verify: true },
+      { name: 'Tax & Revenue Collector', phone: '860-870-3113', address: TOWN_HALL, web: 'https://www.ellington-ct.gov/departments-and-services/tax-revenue-collector/online-tax-payments' },
+      { name: 'Town Clerk', phone: '860-870-3105', address: TOWN_HALL, web: 'https://www.ellington-ct.gov/departments-and-services/town-clerk' },
       { name: 'Parks & Recreation', phone: '860-870-3118', address: '31 Arbor Way', web: 'https://parkrec.ellington-ct.gov/programs' },
       { name: 'Senior Center', phone: '860-870-3133', address: '40 Maple St', web: 'https://seniorcenter.ellington-ct.gov/fs/pages/360' },
       { name: 'Recycling Center', web: 'https://www.ellington-ct.gov/departments-and-services/public-works/disposal-page/recycling-center' },

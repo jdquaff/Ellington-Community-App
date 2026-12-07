@@ -81,13 +81,10 @@ To use a custom domain such as `myellington.org`, build with `BASE_PATH=/`.
 
 All contact numbers, trail facts and history in `src/data/` were gathered in
 December 2026 from the Town, school district, library, Historical Society, land
-trust, exploreCT and OpenStreetMap. A few numbers came only from third-party
-directories. They are marked `verify: true` in `src/data/contacts.ts`; confirm
-them with the Town before a public launch:
-
-- Resident State Trooper's Office: 860-875-1522
-- Tax & Revenue Collector: 860-870-3113
-- Town Clerk: 860-870-3105
+trust, exploreCT and OpenStreetMap. The few numbers that came only from
+third-party directories (Resident State Trooper, Tax & Revenue Collector, Town
+Clerk) were confirmed as correct in December 2026. Re-check the list once a
+year or when the Town reorganizes departments.
 
 Set `feedbackUrl` in `src/config.ts` (a form, a `mailto:` link or an issue
 tracker) to add a "Send a correction" link to the About page.
