@@ -13,6 +13,7 @@ import { parseIcs, zonedTimeToUtc } from './ics.mjs';
 import { SOURCES } from './event-sources.mjs';
 import { cleanText, get, TZ, UA } from './fetch-util.mjs';
 import { updateNews } from './fetch-news.mjs';
+import { linkAgendas } from './agenda-links.mjs';
 
 const DAYS_BACK = 1;
 const DAYS_AHEAD = 120;
@@ -294,14 +295,20 @@ const events = [];
 
 for (const src of SOURCES) {
   try {
-    const list = (await loaders[src.type](src)).map((ev) => tidy(normalizeAllDay(ev), src)).filter(inWindow);
+    let list = (await loaders[src.type](src)).map((ev) => tidy(normalizeAllDay(ev), src)).filter(inWindow);
+    let agendaPanels;
+    if (src.agendaPanels) {
+      const before = previous.sources?.find((s) => s.id === src.id)?.agendaPanels;
+      ({ events: list, panels: agendaPanels } = await linkAgendas(list, src.agendaPanels, before));
+    }
     for (const ev of list) events.push({ ...ev, source: src.id });
-    sourcesOut.push({ id: src.id, name: src.name, group: src.group, link: src.link, linkLabel: src.linkLabel, ok: true, count: list.length });
+    sourcesOut.push({ id: src.id, name: src.name, group: src.group, link: src.link, linkLabel: src.linkLabel, ok: true, count: list.length, agendaPanels });
     console.log(`✓ ${src.name}: ${list.length} events`);
   } catch (err) {
     const kept = (previous.events ?? []).filter((e) => e.source === src.id && inWindow(e));
     events.push(...kept);
-    sourcesOut.push({ id: src.id, name: src.name, group: src.group, link: src.link, linkLabel: src.linkLabel, ok: false, count: kept.length });
+    const agendaPanels = previous.sources?.find((s) => s.id === src.id)?.agendaPanels;
+    sourcesOut.push({ id: src.id, name: src.name, group: src.group, link: src.link, linkLabel: src.linkLabel, ok: false, count: kept.length, agendaPanels });
     console.warn(`✗ ${src.name}: ${err.message} (kept ${kept.length} from last run)`);
   }
 }

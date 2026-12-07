@@ -55,6 +55,14 @@ meeting (board, commission, committee, hearing…) to the Meetings filter, and t
 fetcher turns "CANCELED" or "CHANGED" in a title into a Cancelled or Updated
 label.
 
+The Town's feed doesn't include agenda links, so the fetcher
+(`scripts/agenda-links.mjs`) reads the board tabs on the Town's Agendas &
+Minutes page and points each meeting's "Agendas & minutes" button at its
+board's section (for example `…/agendas-and-minutes#fs-panel-3023` for the Board
+of Selectmen). Meetings are matched to boards by the words in their titles;
+meetings that don't match keep the general page. If the page can't be read, the
+board list saved in `events.json` by the previous run is used.
+
 Parks & Recreation programs come from the department's public ActiveNet
 catalog (the `activenet` source type). The fetcher writes every current program
 to `public/data/programs.json` for the Programs tab. Most schedules there are
@@ -131,6 +139,10 @@ src/pages/          one file per section
 - Local business directory or a "shop local" rewards program (needs a small backend)
 - Push notifications for school closings and town alerts
 - A searchable index of meeting agendas and minutes
+- Link each meeting straight to its agenda PDF. Each board's section on the
+  Agendas & Minutes page loads its documents from a resource collection
+  (`data-resource-collection-id` in the page) when it's opened; that request
+  needs to be identified in a browser first
 - Seasonal guide: Crystal Lake beach season, farm stands, pick-your-own
 
 ---
