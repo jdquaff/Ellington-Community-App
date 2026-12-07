@@ -75,7 +75,7 @@ to **GitHub Pages** on every push to `main`, every 4 hours, and on demand.
 1. In the repository on GitHub, go to **Settings → Pages** and set
    **Source: GitHub Actions**.
 2. Merge to `main`. The site appears at
-   `https://<owner>.github.io/Ellington-Community-App/`.
+   `https://<owner>.github.io/EllingtonHub/`.
 
 GitHub Pages on a **private** repository needs a paid GitHub plan. Any static
 host works the same way, for example Netlify or Cloudflare Pages:
