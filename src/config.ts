@@ -14,4 +14,8 @@ export const TOWN = {
   // Where residents can send corrections (a form, an email "mailto:" link or a
   // public issue tracker). Leave empty to hide the link on the About page.
   feedbackUrl: '',
+  // Optional push notifications (see push/README.md). With either left empty,
+  // the app shows no notification settings at all.
+  pushApi: '' as string, // e.g. 'https://ellingtonhub-push.<account>.workers.dev'
+  vapidPublicKey: '' as string,
 } as const;

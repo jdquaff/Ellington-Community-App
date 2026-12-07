@@ -1,0 +1,35 @@
+# EllingtonHub push service. Setup steps are in README.md.
+name = "ellingtonhub-push"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Subscriptions, plus short-lived ids of messages already sent.
+# Create it with `npx wrangler kv namespace create SUBS` and paste the id here.
+[[kv_namespaces]]
+binding = "SUBS"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# This Worker bound to itself, so a send to many subscribers can be split
+# into batches that each stay under the Free plan's request limit.
+[[services]]
+binding = "SELF"
+service = "ellingtonhub-push"
+
+# Poll the National Weather Service for new alerts.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+ALLOWED_ORIGINS = "https://jdquaff.github.io"
+APP_URL = "https://jdquaff.github.io/EllingtonHub/"
+VAPID_SUBJECT = "https://jdquaff.github.io/EllingtonHub/"
+# Town Hall, 55 Main Street
+WEATHER_POINT = "41.90389,-72.46756"
+# From `npm run vapid-keys`; the same value goes in the app's src/config.ts.
+VAPID_PUBLIC_KEY = ""
+# Pushes per invocation. 40 keeps under the Free plan's 50 outgoing requests.
+BATCH_SIZE = "40"
+
+# Secrets, set with `npx wrangler secret put NAME`:
+#   VAPID_PRIVATE_KEY  from `npm run vapid-keys`
+#   SEND_SECRET        a long random string; also the PUSH_SECRET GitHub secret

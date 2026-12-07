@@ -32,6 +32,17 @@ jobs:
       - name: Refresh events
         run: npm run fetch:events
         continue-on-error: true # keep the committed copy if every feed is down
+      - name: Notify subscribers about changes
+        # Compares the fresh data with the live site and asks the push service
+        # (push/README.md) to notify people who turned on notifications.
+        # Sends nothing until the PUSH_API and PUSH_SECRET secrets are set.
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: node scripts/diff-notify.mjs
+        continue-on-error: true
+        env:
+          PUSH_API: ${{ secrets.PUSH_API }}
+          PUSH_SECRET: ${{ secrets.PUSH_SECRET }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - name: Build
         run: npm run build
         env:
