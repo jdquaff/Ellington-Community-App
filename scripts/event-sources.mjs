@@ -5,6 +5,9 @@
 //
 // group: which filter chip the events appear under in the app
 //   library | schools | meetings | town | community
+// classify: optional [pattern, group] pairs checked against each event title;
+//   the first match wins, otherwise the source's group is used.
+// linkLabel: text for the event's "more information" button.
 //
 // To add a calendar, append an entry here and run `npm run fetch:events`.
 
@@ -19,6 +22,20 @@ export const SOURCES = [
     defaultLocation: 'Hall Memorial Library, 93 Main St',
     // Room bookings by outside groups and staff-only holds are not public programs.
     excludeCategories: ['Outside Groups/Meetings/Study Sessions', 'Inhouse'],
+  },
+  {
+    // The Town & Community Calendar on ellington-ct.gov: board and commission
+    // meetings, town office closures and some community events.
+    id: 'town',
+    name: 'Town of Ellington',
+    group: 'town',
+    type: 'ics',
+    url: 'https://www.ellington-ct.gov/cf_calendar/feed.cfm?type=ical&feedID=3615C3EF6062462AB51481DB189782F7',
+    link: 'https://www.ellington-ct.gov/government/agendas-and-minutes',
+    linkLabel: 'Agendas & minutes',
+    classify: [[/\b(meeting|hearing|commission|committee|board|council|agency|authority|referendum|trustees|wpca)\b/i, 'meetings']],
+    // The feed keeps the words of the agenda link but not the link itself.
+    dropFromDescription: [/^\s*view (the )?agenda( here)?\.?\s*$/gim],
   },
   {
     id: 'boe',

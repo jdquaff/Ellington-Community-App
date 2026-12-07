@@ -4,10 +4,36 @@ import { LinkList } from '../components/LinkList';
 import { BOARDS, ONLINE_SERVICES, TOWN_INFO } from '../data/links';
 import { useEvents } from '../lib/events';
 
+const SHOW_MEETINGS = 12;
+
 function Meetings() {
   const { feed } = useEvents();
   if (!feed) return <p className="muted pad">Loading meetings…</p>;
-  return <DatedEventList events={upcoming(feed, ['meetings'], 45)} feed={feed} empty="No public meetings on the calendars we follow in the next six weeks." />;
+  const meetings = upcoming(feed, ['meetings'], 45);
+  return (
+    <>
+      <DatedEventList events={meetings.slice(0, SHOW_MEETINGS)} feed={feed} empty="No public meetings are scheduled in the next six weeks." />
+      {meetings.length > SHOW_MEETINGS && (
+        <Link to="/calendar?filter=meetings" className="see-all">
+          See all {meetings.length} meetings on the calendar
+        </Link>
+      )}
+    </>
+  );
+}
+
+/** Holiday closures and early closings announced on the Town calendar. */
+function OfficeHours() {
+  const { feed } = useEvents();
+  if (!feed) return null;
+  const notices = upcoming(feed, ['town'], 60).filter((e) => e.source === 'town' && /\bclos(ed|e|es|ing)\b/i.test(e.title));
+  if (!notices.length) return null;
+  return (
+    <section className="card">
+      <h2 className="card-title">Town office closures</h2>
+      <DatedEventList events={notices} feed={feed} empty="" />
+    </section>
+  );
 }
 
 export default function TownHallPage() {
@@ -22,9 +48,12 @@ export default function TownHallPage() {
         </div>
         <Meetings />
         <p className="muted small pad-sm">
-          Currently includes Board of Education meetings. Agendas and minutes for town boards are posted on each board’s page below.
+          From the Town &amp; Community Calendar and the Board of Education calendar. Tap a meeting for its location and, where posted, how
+          to join remotely.
         </p>
       </section>
+
+      <OfficeHours />
 
       <section className="card">
         <h2 className="card-title">Do it online</h2>

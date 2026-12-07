@@ -12,9 +12,9 @@ static host, and works offline once it has been opened.
 | Section | What it does | Where the data comes from |
 |---|---|---|
 | **Home** | Weather (now, +4h, +12h, tomorrow, 5-day), NWS weather alerts, today's events, a daily "get outside" spot | National Weather Service API; `public/data/events.json`; `src/data/places.ts` |
-| **Calendar** | Week and month views; filters for Library, Schools, Meetings and Kids & family; event details; "Add to my calendar" (.ics) | Hall Memorial Library (LibCal iCal feed), Ellington Public Schools calendars, Board of Education |
+| **Calendar** | Week and month views; filters for Library, Schools, Meetings, Town and Kids & family; event details; "Add to my calendar" (.ics) | Town & Community Calendar (ellington-ct.gov iCal feed), Hall Memorial Library (LibCal iCal feed), Ellington Public Schools calendars, Board of Education |
 | **Explore** | "Ellington Passport": check in at landmarks using your phone's location to collect stamps. Also a daily figure from local history, a 7-question quiz and badges. Progress is saved on the device | `src/data/explore.ts` |
-| **Town Hall** | Upcoming public meetings, online services (taxes, land records, permits), boards & commissions | `src/data/links.ts` + meetings feed |
+| **Town Hall** | Upcoming public meetings (town boards and Board of Education), town office closures, online services (taxes, land records, permits), boards & commissions | `src/data/links.ts` + Town and school calendars |
 | **Schools** | School events for the next two weeks, every school with call/website buttons, district links | School calendars; `src/data/contacts.ts` |
 | **Contacts** | Emergency, Town Hall, schools and community numbers, with search and one-tap call/email/map/web | `src/data/contacts.ts` |
 | **Outdoors** | Town trails, land trust preserves, state forests and Crystal Lake, with directions and trail maps | `src/data/places.ts` |
@@ -48,11 +48,14 @@ and staff-only holds.
 - The committed `events.json` is a snapshot. The deploy workflow refreshes it
   every 4 hours.
 
+The Town's calendar mixes meetings, office closures and community events. Its
+entry in `event-sources.mjs` uses `classify` to send anything titled like a
+meeting (board, commission, committee, hearing…) to the Meetings filter, and the
+fetcher turns "CANCELED" or "CHANGED" in a title into a Cancelled or Updated
+label.
+
 Feeds worth adding next:
 
-- **Town of Ellington calendar** (Board of Selectmen, Planning & Zoning and other
-  meetings). ellington-ct.gov blocks automated requests, so ask the Town for an
-  iCal or RSS feed URL.
 - **Parks & Recreation** programs (registration runs through ActiveNet).
 - **Northern Connecticut Land Trust** walks (northernctlandtrust.org/events).
 

@@ -3,13 +3,14 @@ import { useSearchParams } from 'react-router-dom';
 import { EventDetails, EventRow } from '../components/EventList';
 import { Icon } from '../components/Icon';
 import { addDays, formatDay, keyToDate, relativeDayLabel, startOfWeek, todayKey } from '../lib/dates';
-import { eventsByDay, GROUP_LABELS, isKidFriendly, useEvents, type EventFeed, type TownEvent } from '../lib/events';
+import { eventsByDay, GROUP_LABELS, groupOf, isKidFriendly, useEvents, type EventFeed, type TownEvent } from '../lib/events';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'library', label: 'Library' },
   { id: 'schools', label: 'Schools' },
   { id: 'meetings', label: 'Meetings' },
+  { id: 'town', label: 'Town' },
   { id: 'kids', label: 'Kids & family' },
 ] as const;
 type FilterId = (typeof FILTERS)[number]['id'];
@@ -17,8 +18,7 @@ type FilterId = (typeof FILTERS)[number]['id'];
 function applyFilter(feed: EventFeed, filter: FilterId): TownEvent[] {
   if (filter === 'all') return feed.events;
   if (filter === 'kids') return feed.events.filter(isKidFriendly);
-  const ids = new Set(feed.sources.filter((s) => s.group === filter).map((s) => s.id));
-  return feed.events.filter((e) => ids.has(e.source));
+  return feed.events.filter((e) => groupOf(feed, e) === filter);
 }
 
 export default function CalendarPage() {

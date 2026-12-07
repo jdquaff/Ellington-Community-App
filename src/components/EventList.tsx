@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { addDays, formatDay, formatTime, relativeDayLabel, todayKey } from '../lib/dates';
-import { compareEvents, eventDays, icsFor, timeLabel, type EventFeed, type TownEvent } from '../lib/events';
+import { compareEvents, eventDays, groupOf, icsFor, timeLabel, type EventFeed, type EventGroup, type TownEvent } from '../lib/events';
 import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 
@@ -18,13 +18,17 @@ export function EventRow({ e, feed, onOpen, note }: { e: TownEvent; feed: EventF
   const src = sourceOf(feed, e);
   return (
     <li>
-      <button className={`event-row group-${src?.group ?? 'town'}${e.status === 'cancelled' ? ' cancelled' : ''}`} onClick={() => onOpen(e)}>
+      <button className={`event-row group-${groupOf(feed, e)}${e.status === 'cancelled' ? ' cancelled' : ''}`} onClick={() => onOpen(e)}>
         <span className="event-time">
           {e.allDay ? 'All day' : formatTime(e.start)}
           {!e.allDay && e.end && e.end !== e.start && <span className="event-end">to {formatTime(e.end)}</span>}
         </span>
         <span className="event-main">
-          <span className="event-title">{e.title}</span>
+          <span className="event-title">
+            {e.status === 'cancelled' && <span className="flag flag-cancelled">Cancelled</span>}
+            {e.tags.includes('Updated') && <span className="flag">Updated</span>}
+            <span className="event-title-text">{e.title}</span>
+          </span>
           <span className="event-meta">{metaLine(e, src?.name)}</span>
           {note && <span className="event-note">{note}</span>}
         </span>
@@ -91,7 +95,7 @@ export function EventDetails({ e, feed, onClose }: { e: TownEvent | null; feed: 
         </button>
         {e.url && (
           <a className="btn btn-quiet" href={e.url} target="_blank" rel="noreferrer">
-            <Icon name="external" size={18} /> Details & sign-up
+            <Icon name="external" size={18} /> {src?.linkLabel ?? 'Details & sign-up'}
           </a>
         )}
       </div>
@@ -156,12 +160,11 @@ export function DatedEventList({ events, feed, empty }: { events: TownEvent[]; f
 }
 
 /** Events from the given source groups that start between today and `days` from now. */
-export function upcoming(feed: EventFeed, groups: string[], days: number): TownEvent[] {
-  const ids = new Set(feed.sources.filter((s) => groups.includes(s.group)).map((s) => s.id));
+export function upcoming(feed: EventFeed, groups: EventGroup[], days: number): TownEvent[] {
   const today = todayKey();
   const until = addDays(today, days);
   return feed.events
-    .filter((e) => ids.has(e.source))
+    .filter((e) => groups.includes(groupOf(feed, e)))
     .filter((e) => {
       const d = eventDays(e)[0];
       return d >= today && d <= until;

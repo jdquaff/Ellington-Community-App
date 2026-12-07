@@ -69,10 +69,10 @@ async function fromIcs(src) {
         end: e.DTEND ? (allDay ? inclusiveEnd(e.DTSTART.date, e.DTEND.date) : e.DTEND.iso) : null,
         allDay,
         location: e.LOCATION || src.defaultLocation || '',
-        description: cleanText(e.DESCRIPTION),
+        description: cleanText((src.dropFromDescription ?? []).reduce((d, re) => d.replace(re, ''), e.DESCRIPTION ?? '')),
         url: e.URL || src.link,
         tags: e.CATEGORIES ? e.CATEGORIES.split(',').map((t) => t.trim()) : [],
-        status: /cancel/i.test(`${e.STATUS ?? ''} ${e.SUMMARY}`) ? 'cancelled' : undefined,
+        status: /cancel/i.test(e.STATUS ?? '') ? 'cancelled' : undefined,
       };
     });
 }
@@ -102,11 +102,30 @@ async function fromSchoolsApi(src) {
       description: cleanText(e.description),
       url: e.link ? new URL(e.link, 'https://www.ellingtonpublicschools.org').toString() : src.link,
       tags: [],
-      status: /cancel/i.test(e.title) ? 'cancelled' : undefined,
     }));
 }
 
 const loaders = { ics: fromIcs, 'schools-api': fromSchoolsApi };
+
+// Calendars announce changes in the title ("… Meeting - CANCELED",
+// "… CHANGED: This event has been changed."). Move that into status and tags
+// so the app can show it consistently, and give each event its group.
+const CANCELLED = /\bcancel+ed\b/i;
+function tidy(ev, src) {
+  let title = ev.title.replace(/\s+/g, ' ').trim();
+  const tags = [...ev.tags];
+  let status = ev.status;
+  if (CANCELLED.test(title)) {
+    status = 'cancelled';
+    title = title.replace(/^cancel+ed\s*[-:–]\s*/i, '').replace(/\s*[-–:]?\s*\(?cancel+ed\)?\s*$/i, '');
+  }
+  if (/\bchanged:/i.test(title)) {
+    title = title.replace(/\s*changed:.*$/i, '');
+    tags.push('Updated');
+  }
+  const group = (src.classify ?? []).find(([re]) => re.test(title))?.[1] ?? src.group;
+  return { ...ev, title: title || ev.title, tags, status, group };
+}
 
 // Some feeds publish "all day" programs as 12:15 AM – 11:55 PM. Treat anything
 // that long as an all-day event so it doesn't clutter the timed list.
@@ -128,14 +147,14 @@ const events = [];
 
 for (const src of SOURCES) {
   try {
-    const list = (await loaders[src.type](src)).map(normalizeAllDay).filter(inWindow);
+    const list = (await loaders[src.type](src)).map((ev) => tidy(normalizeAllDay(ev), src)).filter(inWindow);
     for (const ev of list) events.push({ ...ev, source: src.id });
-    sourcesOut.push({ id: src.id, name: src.name, group: src.group, link: src.link, ok: true, count: list.length });
+    sourcesOut.push({ id: src.id, name: src.name, group: src.group, link: src.link, linkLabel: src.linkLabel, ok: true, count: list.length });
     console.log(`✓ ${src.name}: ${list.length} events`);
   } catch (err) {
     const kept = (previous.events ?? []).filter((e) => e.source === src.id && inWindow(e));
     events.push(...kept);
-    sourcesOut.push({ id: src.id, name: src.name, group: src.group, link: src.link, ok: false, count: kept.length });
+    sourcesOut.push({ id: src.id, name: src.name, group: src.group, link: src.link, linkLabel: src.linkLabel, ok: false, count: kept.length });
     console.warn(`✗ ${src.name}: ${err.message} (kept ${kept.length} from last run)`);
   }
 }

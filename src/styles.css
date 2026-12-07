@@ -1137,3 +1137,31 @@ button {
   color: var(--accent);
   font-weight: 600;
 }
+
+.event-title-text {
+  vertical-align: middle;
+}
+.event-row.cancelled .event-title {
+  text-decoration: none;
+}
+.event-row.cancelled .event-title-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.flag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #e5ecf4;
+  color: #335a8f;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.flag-cancelled {
+  background: #f8dcd2;
+  color: var(--warn);
+}

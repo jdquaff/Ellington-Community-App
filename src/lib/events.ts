@@ -15,9 +15,11 @@ export type TownEvent = {
   tags: string[];
   status?: 'cancelled';
   source: string;
+  /** Set by the fetcher; older data files fall back to the source's group. */
+  group?: EventGroup;
 };
 
-export type EventSource = { id: string; name: string; group: EventGroup; link: string; ok: boolean; count: number };
+export type EventSource = { id: string; name: string; group: EventGroup; link: string; linkLabel?: string; ok: boolean; count: number };
 
 export type EventFeed = { generatedAt: string; timeZone: string; sources: EventSource[]; events: TownEvent[] };
 
@@ -92,6 +94,10 @@ export const GROUP_LABELS: Record<EventGroup, string> = {
   town: 'Town',
   community: 'Community',
 };
+
+export function groupOf(feed: EventFeed, e: TownEvent): EventGroup {
+  return e.group ?? feed.sources.find((s) => s.id === e.source)?.group ?? 'town';
+}
 
 const KID_TAGS = ['Children', 'Teen', 'Family/All Ages'];
 export const isKidFriendly = (e: TownEvent) => e.tags.some((t) => KID_TAGS.includes(t));
