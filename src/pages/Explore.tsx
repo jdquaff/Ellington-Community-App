@@ -2,23 +2,10 @@ import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { BADGES, FIGURES, LANDMARKS, QUIZ, type Landmark } from '../data/explore';
 import { directionsUrl } from '../data/places';
+import { currentPosition, describeDistance, metersBetween } from '../lib/geo';
 import { useStoredState } from '../lib/storage';
 
 type Stamps = Record<string, string>; // landmark id -> ISO date of check-in
-
-function metersBetween(aLat: number, aLon: number, bLat: number, bLon: number): number {
-  const R = 6371e3;
-  const toRad = (d: number) => (d * Math.PI) / 180;
-  const dLat = toRad(bLat - aLat);
-  const dLon = toRad(bLon - aLon);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(aLat)) * Math.cos(toRad(bLat)) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
-
-function describeDistance(m: number): string {
-  const miles = m / 1609.34;
-  return miles < 0.2 ? `${Math.round(m * 3.281)} ft` : `${miles.toFixed(1)} mi`;
-}
 
 function dayNumber(d = new Date()) {
   return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
@@ -54,14 +41,10 @@ function Passport({ stamps, setStamps }: { stamps: Stamps; setStamps: (s: Stamps
   const count = LANDMARKS.filter((l) => stamps[l.id]).length;
 
   const checkIn = (l: Landmark) => {
-    if (!('geolocation' in navigator)) {
-      setStatus((s) => ({ ...s, [l.id]: 'Your device can’t share its location.' }));
-      return;
-    }
     setStatus((s) => ({ ...s, [l.id]: 'Finding you…' }));
-    navigator.geolocation.getCurrentPosition(
+    currentPosition({ enableHighAccuracy: true }).then(
       (pos) => {
-        const d = metersBetween(pos.coords.latitude, pos.coords.longitude, l.lat, l.lon);
+        const d = metersBetween({ lat: pos.coords.latitude, lon: pos.coords.longitude }, l);
         // Allow for GPS error, but not more than 150 m of it.
         if (d <= l.radius + Math.min(pos.coords.accuracy, 150)) {
           setStamps({ ...stamps, [l.id]: new Date().toISOString() });
@@ -70,12 +53,7 @@ function Passport({ stamps, setStamps }: { stamps: Stamps; setStamps: (s: Stamps
           setStatus((s) => ({ ...s, [l.id]: `You’re about ${describeDistance(d)} away. Check in when you get there.` }));
         }
       },
-      (err) =>
-        setStatus((s) => ({
-          ...s,
-          [l.id]: err.code === err.PERMISSION_DENIED ? 'Location is turned off for this site. Allow it in your browser to check in.' : 'Couldn’t get your location. Try again outside.',
-        })),
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 },
+      (err: Error) => setStatus((s) => ({ ...s, [l.id]: err.message })),
     );
   };
 

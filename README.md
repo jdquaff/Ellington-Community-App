@@ -17,7 +17,7 @@ static host, and works offline once it has been opened.
 | **Town Hall** | Upcoming public meetings (town boards and Board of Education), town office closures, the latest town news, online services (taxes, land records, permits, report a problem or request a service), job openings with the Town and the schools (plus recent town news posts about jobs), boards & commissions, links to the Town's Facebook, Instagram and X accounts | `src/data/links.ts` + Town and school calendars; the Town's "Alerts, News and Events" board (Atom feed) |
 | **Schools** | School events for the next two weeks, every school with call/website buttons, district links | School calendars; `src/data/contacts.ts` |
 | **Contacts** | Emergency, Town Hall, schools and community numbers, with search and one-tap call/email/map/web | `src/data/contacts.ts` |
-| **Outdoors** | Town trails, land trust preserves, state forests and Crystal Lake, with directions and trail maps | `src/data/places.ts` |
+| **Outdoors** | Town trails, land trust preserves, state forests and Crystal Lake, with directions and trail maps. **Sort by distance** asks for your location only when tapped and works out distances on the device | `src/data/places.ts` (coordinates from OpenStreetMap) |
 | **About & settings** | Privacy notes, data sources, and **Smellington mode**: an optional switch that changes the icon to a cow and the name to SmellingtonHub (in the app, the browser tab, and on the home screen if it's switched on before the app is added there) | `src/lib/brand.ts`, `public/manifest-smellington.webmanifest`, `public/icons/cow*` |
 
 ## Run it locally
