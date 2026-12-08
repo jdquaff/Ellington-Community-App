@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { DatedEventList, upcoming } from '../components/EventList';
 import { LinkList } from '../components/LinkList';
 import { NewsList } from '../components/NewsList';
-import { BOARDS, JOBS, ONLINE_SERVICES, TOWN_INFO, TOWN_NEWS } from '../data/links';
+import { BOARDS, JOBS, ONLINE_SERVICES, SOCIAL, TOWN_INFO, TOWN_NEWS } from '../data/links';
 import { useEvents } from '../lib/events';
 import { isFresh, isJobPost, useNews } from '../lib/news';
 
@@ -107,6 +107,11 @@ export default function TownHallPage() {
       <section className="card">
         <h2 className="card-title">Town information</h2>
         <LinkList items={TOWN_INFO} />
+      </section>
+
+      <section className="card">
+        <h2 className="card-title">Follow the town</h2>
+        <LinkList items={SOCIAL} />
       </section>
 
       <p className="muted small center pad">

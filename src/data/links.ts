@@ -9,7 +9,16 @@ export const ONLINE_SERVICES: LinkItem[] = [
   { title: 'Land records', detail: 'Town Clerk', href: `${T}/departments-and-services/town-clerk/land-records`, icon: 'map' },
   { title: 'Town Clerk', detail: 'Licenses, vital records, elections', href: `${T}/departments-and-services/town-clerk`, icon: 'contacts' },
   { title: 'Building permits', detail: 'Building Department', href: `${T}/departments-and-services/building-department`, icon: 'home' },
+  // Stand-in for in-app issue reporting, which would need someone at Town Hall to receive requests.
+  { title: 'Report a problem or request a service', detail: 'Records, reports and service requests', href: `${T}/i-want-to/request-a-record-report-or-service`, icon: 'alert' },
   { title: 'Contact a department', href: `${T}/i-want-to/contact-a-department`, icon: 'phone' },
+];
+
+/** The Town's own social media accounts. Plain links: no embeds or third-party scripts. */
+export const SOCIAL: LinkItem[] = [
+  { title: 'Facebook', detail: '@townofellington', href: 'https://www.facebook.com/townofellington/', icon: 'facebook' },
+  { title: 'Instagram', detail: '@townofellington', href: 'https://www.instagram.com/townofellington/', icon: 'instagram' },
+  { title: 'X (Twitter)', detail: '@ellington_ct', href: 'https://twitter.com/ellington_ct', icon: 'x-social' },
 ];
 
 export const JOBS: LinkItem[] = [
