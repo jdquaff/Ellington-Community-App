@@ -1,0 +1,30 @@
+{
+  "/calendar": {
+    "title": "Calendar",
+    "description": "Library programs, school events, public meetings and Parks & Recreation programs in Ellington, Connecticut, in one calendar."
+  },
+  "/explore": {
+    "title": "Explore",
+    "description": "Collect stamps at Ellington landmarks, meet neighbors from local history and take the town history quiz."
+  },
+  "/town-hall": {
+    "title": "Town Hall",
+    "description": "Upcoming public meetings, town news, office closures and online services for the Town of Ellington, Connecticut."
+  },
+  "/schools": {
+    "title": "Schools",
+    "description": "Ellington Public Schools events for the next two weeks, every school's phone number and website, and district links."
+  },
+  "/contacts": {
+    "title": "Contacts",
+    "description": "Emergency, Town Hall, school and community phone numbers for Ellington, Connecticut, with one-tap call, email and map."
+  },
+  "/outdoors": {
+    "title": "Outdoors",
+    "description": "Town trails, land trust preserves, state forests and Crystal Lake in Ellington, Connecticut, with directions and trail maps."
+  },
+  "/about": {
+    "title": "About",
+    "description": "What EllingtonHub is, where its information comes from, how it handles your privacy, and settings."
+  }
+}
