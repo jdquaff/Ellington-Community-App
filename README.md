@@ -8,7 +8,10 @@ It's an installable web app (PWA). It has no accounts and no server, runs on any
 static host, and works offline once it has been opened.
 
 We count visits anonymously with [GoatCounter](https://www.goatcounter.com/).
-No cookies, no accounts, nothing that identifies you.
+No cookies, no accounts, nothing that identifies you. The script is loaded in
+`index.html`, and `src/lib/analytics.ts` counts each page as it opens, because
+moving between sections doesn't reload the page. Visits from `localhost` aren't
+counted.
 
 ## What's in it
 
