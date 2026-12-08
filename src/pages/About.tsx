@@ -46,6 +46,13 @@ export default function AboutPage() {
           contact details are on the Town’s, schools’ and library’s own websites.
         </p>
 
+        <h3>What we promise</h3>
+        <ul>
+          <li>Free for residents.</li>
+          <li>Minimal data collection, never sold, no ads.</li>
+          <li>No paid placement for businesses.</li>
+        </ul>
+
         <h3>Add it to your home screen</h3>
         <p>
           <strong>iPhone:</strong> open this site in Safari, tap Share, then “Add to Home Screen”.
