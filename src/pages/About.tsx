@@ -48,9 +48,8 @@ export default function AboutPage() {
 
         <h3>What we promise</h3>
         <ul>
-          <li>Residents never pay to use it.</li>
-          <li>You won’t see ads here.</li>
-          <li>We collect as little about you as we can, and none of it is sold or handed to advertisers.</li>
+          <li>Free for residents.</li>
+          <li>Minimal data collection, never sold, no ads.</li>
           <li>No business can pay to be listed higher or featured more than any other.</li>
         </ul>
 
