@@ -70,8 +70,9 @@ export default function AboutPage() {
 
         <h3>Privacy</h3>
         <p>
-          There are no accounts and no tracking. Your Explore stamps and quiz score are saved only in this browser. When you check in on Explore or sort
-          Outdoors by distance, your location is used on your device only. It is never sent anywhere or saved.
+          We count visits anonymously with GoatCounter. No cookies, no accounts, nothing that identifies you. Your Explore stamps and quiz score are
+          saved only in this browser. When you check in on Explore or sort Outdoors by distance, your location is used on your device only. It is never
+          sent anywhere or saved.
         </p>
         <p>
           The forecast comes straight from the National Weather Service, and town news pictures load from the Town website’s image service. Like any

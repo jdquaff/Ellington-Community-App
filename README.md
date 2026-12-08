@@ -7,6 +7,9 @@ can add to their phone's home screen.
 It's an installable web app (PWA). It has no accounts and no server, runs on any
 static host, and works offline once it has been opened.
 
+We count visits anonymously with [GoatCounter](https://www.goatcounter.com/).
+No cookies, no accounts, nothing that identifies you.
+
 ## What's in it
 
 | Section | What it does | Where the data comes from |
