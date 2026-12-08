@@ -29,6 +29,14 @@ export const JOBS: LinkItem[] = [
 /** Every post on the Town's news board (the app shows the latest few). */
 export const TOWN_NEWS: LinkItem = { title: 'All town news', href: `${T}/our-community/news` };
 
+/** Emergency alerts aren't sent by EllingtonHub; CT Alert (Everbridge) handles them. */
+export const EMERGENCY_ALERTS: LinkItem = {
+  title: 'Sign up for CT Alert',
+  detail: 'Connecticut’s emergency notification system',
+  href: 'https://portal.ct.gov/ctalert/common-elements/common-elements/sign-up-for-ct-alerts',
+  icon: 'alert',
+};
+
 export const BOARDS: LinkItem[] = [
   { title: 'Board of Education', href: `${T}/government/board-of-education` },
   { title: 'Planning & Zoning Commission', href: `${T}/government/boards-commissions/planning-and-zoning-commission` },

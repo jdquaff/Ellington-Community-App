@@ -1389,3 +1389,14 @@ button {
   color: var(--brand-ink);
   font-weight: 600;
 }
+
+/* Notification settings */
+.setting-plain {
+  grid-template-columns: 1fr auto;
+}
+.switch:disabled {
+  opacity: 0.55;
+}
+.notify-message {
+  color: var(--warn);
+}
