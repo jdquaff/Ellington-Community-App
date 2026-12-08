@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { DatedEventList, upcoming } from '../components/EventList';
 import { LinkList } from '../components/LinkList';
 import { NewsList } from '../components/NewsList';
-import { BOARDS, ONLINE_SERVICES, TOWN_INFO, TOWN_NEWS } from '../data/links';
+import { BOARDS, JOBS, ONLINE_SERVICES, TOWN_INFO, TOWN_NEWS } from '../data/links';
 import { useEvents } from '../lib/events';
-import { useNews } from '../lib/news';
+import { isFresh, isJobPost, useNews } from '../lib/news';
 
 const SHOW_MEETINGS = 12;
 
@@ -58,6 +58,19 @@ function TownNews() {
   );
 }
 
+/** Where to find openings, plus recent town news posts about jobs. */
+function Jobs() {
+  const { feed } = useNews();
+  const posts = (feed?.items ?? []).filter((n) => isJobPost(n) && isFresh(n, 60)).slice(0, 3);
+  return (
+    <section className="card">
+      <h2 className="card-title">Jobs</h2>
+      {posts.length > 0 && <NewsList items={posts} />}
+      <LinkList items={JOBS} />
+    </section>
+  );
+}
+
 export default function TownHallPage() {
   return (
     <div className="stack">
@@ -83,6 +96,8 @@ export default function TownHallPage() {
         <h2 className="card-title">Do it online</h2>
         <LinkList items={ONLINE_SERVICES} />
       </section>
+
+      <Jobs />
 
       <section className="card">
         <h2 className="card-title">Boards & commissions</h2>
