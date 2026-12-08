@@ -10,6 +10,8 @@
 // classify: optional [pattern, group] pairs checked against each event title;
 //   the first match wins, otherwise the source's group is used.
 // linkLabel: text for the event's "more information" button.
+// agendaPanels: optional; links each meeting to its board's section of an
+//   agendas page (see the "town" source).
 //
 // To add a calendar, append an entry here and run `npm run fetch:events`.
 
@@ -38,6 +40,28 @@ export const SOURCES = [
     classify: [[/\b(meeting|hearing|commission|committee|board|council|agency|authority|referendum|trustees|wpca)\b/i, 'meetings']],
     // The feed keeps the words of the agenda link but not the link itself.
     dropFromDescription: [/^\s*view (the )?agenda( here)?\.?\s*$/gim],
+    // Instead, each meeting links to its board's panel on the Agendas & Minutes
+    // page. The fetcher reads the panel tabs (<a href="#fs-panel-NNNN">Board</a>)
+    // at build time and matches meeting titles to board names. If the page
+    // can't be read (it sits behind a bot check that may block build servers),
+    // the boards saved in events.json by the last run are used, then `known`:
+    // anchors seen on 2026-12-07.
+    agendaPanels: {
+      page: 'https://www.ellington-ct.gov/government/agendas-and-minutes',
+      known: {
+        'Board of Assessment Appeals': 'fs-panel-3019',
+        'Board of Finance': 'fs-panel-3021',
+        'Board of Selectmen': 'fs-panel-3023',
+        'Conservation Commission': 'fs-panel-3029',
+        'Design Review Board': 'fs-panel-3031',
+        'Economic Development Commission': 'fs-panel-3033',
+        'Ellington Trails Committee': 'fs-panel-3037',
+        'Hall Memorial Library Board of Trustees': 'fs-panel-3043',
+        'Human Services Commission': 'fs-panel-3047',
+        'Inland Wetlands Agency': 'fs-panel-3049',
+        'Ad Hoc Committee - Comprehensive Lighting Project': 'fs-panel-12775',
+      },
+    },
   },
   {
     // Ellington Recreation Department programs (registration catalog).
