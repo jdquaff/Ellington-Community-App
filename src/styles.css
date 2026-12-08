@@ -1366,3 +1366,26 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Outdoors: sort by distance */
+.near-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.near-bar .btn:disabled {
+  opacity: 0.7;
+}
+.near-problem {
+  flex-basis: 100%;
+  margin: 0;
+}
+.chip-distance {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 600;
+}

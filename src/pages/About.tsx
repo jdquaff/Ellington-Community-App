@@ -67,8 +67,8 @@ export default function AboutPage() {
 
         <h3>Privacy</h3>
         <p>
-          There are no accounts and no tracking. Your Explore stamps and quiz score are saved only in this browser. When you check in, your location is
-          compared with the landmark on your device and is never sent anywhere.
+          There are no accounts and no tracking. Your Explore stamps and quiz score are saved only in this browser. When you check in on Explore or sort
+          Outdoors by distance, your location is used on your device only. It is never sent anywhere or saved.
         </p>
         <p>
           The forecast comes straight from the National Weather Service, and town news pictures load from the Town website’s image service. Like any
