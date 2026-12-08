@@ -1,6 +1,8 @@
 import { useEffect, type JSX } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
+import { TOWN } from './config';
+import { countPage } from './lib/analytics';
 import { useBrand } from './lib/brand';
 import Home from './pages/Home';
 import CalendarPage from './pages/Calendar';
@@ -24,14 +26,25 @@ const ELEMENTS: Record<RoutePath, JSX.Element> = {
   '/about': <AboutPage />,
 };
 
+function pageTitle(title: string | undefined, appName: string): string {
+  return title ? `${title} · ${appName}` : `${appName} — Ellington, Connecticut`;
+}
+
 export default function App() {
   const { pathname } = useLocation();
   const title = ROUTE_LIST.find((r) => pathname.startsWith(r.path))?.title;
   const { name } = useBrand();
 
   useEffect(() => {
-    document.title = title ? `${title} · ${name}` : `${name} — Ellington, Connecticut`;
+    document.title = pageTitle(title, name);
   }, [title, name]);
+
+  // Count each page as it opens. Calendar filters change only the query
+  // string, so they don't count as new pages. The title uses the real app
+  // name, so Smellington mode doesn't split a page in two on GoatCounter.
+  useEffect(() => {
+    countPage(pathname, pageTitle(title, TOWN.appName));
+  }, [pathname, title]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
