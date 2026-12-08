@@ -46,7 +46,7 @@ export default function AboutPage() {
           contacts and a little local history — into one place you can keep on your phone’s home screen.
         </p>
         <p>
-          It’s a community project. <strong>It isn’t run by the Town of Ellington</strong>, and the official versions of all records, schedules and
+          This is a community project. <strong>It isn’t run by the Town of Ellington</strong>, and the official versions of all records, schedules and
           contact details are on the Town’s, schools’ and library’s own websites.
         </p>
 
