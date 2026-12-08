@@ -11,10 +11,10 @@ static host, and works offline once it has been opened.
 
 | Section | What it does | Where the data comes from |
 |---|---|---|
-| **Home** | Weather (now, +4h, +12h, tomorrow, 5-day), NWS weather alerts, today's events, a daily "get outside" spot | National Weather Service API; `public/data/events.json`; `src/data/places.ts` |
+| **Home** | Weather (now, +4h, +12h, tomorrow, 5-day), NWS weather alerts, the newest town news post while it's under a week old, today's events, a daily "get outside" spot | National Weather Service API; `public/data/events.json`; `public/data/news.json`; `src/data/places.ts` |
 | **Calendar** | Week and month views; filters for Library, Schools, Meetings, Town, Parks & Rec and Kids & family; event details; "Add to my calendar" (.ics). A **Programs** tab lists Parks & Recreation programs with dates, ages, fees and registration status (open, spots left, full), with filters for kids, adults and open registration | Town & Community Calendar (ellington-ct.gov iCal feed), Hall Memorial Library (LibCal iCal feed), Ellington Recreation Department's ActiveNet catalog, Ellington Public Schools calendars, Board of Education |
 | **Explore** | "Ellington Passport": check in at landmarks using your phone's location to collect stamps. Also a daily figure from local history, a 7-question quiz and badges. Progress is saved on the device | `src/data/explore.ts` |
-| **Town Hall** | Upcoming public meetings (town boards and Board of Education), town office closures, online services (taxes, land records, permits), boards & commissions | `src/data/links.ts` + Town and school calendars |
+| **Town Hall** | Upcoming public meetings (town boards and Board of Education), town office closures, the latest town news, online services (taxes, land records, permits), boards & commissions | `src/data/links.ts` + Town and school calendars; the Town's "Alerts, News and Events" board (Atom feed) |
 | **Schools** | School events for the next two weeks, every school with call/website buttons, district links | School calendars; `src/data/contacts.ts` |
 | **Contacts** | Emergency, Town Hall, schools and community numbers, with search and one-tap call/email/map/web | `src/data/contacts.ts` |
 | **Outdoors** | Town trails, land trust preserves, state forests and Crystal Lake, with directions and trail maps | `src/data/places.ts` |
@@ -62,6 +62,11 @@ typed as free text, so the calendar only gets dates it can read reliably: a
 one-day program on its date, and a multi-week program's first session, marked
 "Starts". The program's full schedule is shown in its details. Programs that
 have ended, and monthly preschool tuition entries, are left out.
+
+Town news comes from the Atom feed of the Town website's "Alerts, News and
+Events" board. `scripts/fetch-news.mjs` runs as part of `npm run fetch:events`
+and writes the newest 20 posts to `public/data/news.json`. If the feed can't be
+read, the previous file is kept.
 
 Feeds worth adding next:
 
@@ -112,7 +117,7 @@ tracker) to add a "Send a correction" link to the About page.
 
 ```
 scripts/            event feed fetcher (runs at build time)
-public/data/        events.json and programs.json produced by the fetcher
+public/data/        events.json, programs.json and news.json produced by the fetcher
 public/sw.js        service worker (offline support)
 src/config.ts       town name, coordinates, weather grid
 src/data/           contacts, places, explore game, links: edit these to update content

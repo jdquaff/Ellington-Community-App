@@ -9,9 +9,11 @@ export const ONLINE_SERVICES: LinkItem[] = [
   { title: 'Land records', detail: 'Town Clerk', href: `${T}/departments-and-services/town-clerk/land-records`, icon: 'map' },
   { title: 'Town Clerk', detail: 'Licenses, vital records, elections', href: `${T}/departments-and-services/town-clerk`, icon: 'contacts' },
   { title: 'Building permits', detail: 'Building Department', href: `${T}/departments-and-services/building-department`, icon: 'home' },
-  { title: 'Town news & alerts', href: `${T}/our-community/news`, icon: 'alert' },
   { title: 'Contact a department', href: `${T}/i-want-to/contact-a-department`, icon: 'phone' },
 ];
+
+/** Every post on the Town's news board (the app shows the latest few). */
+export const TOWN_NEWS: LinkItem = { title: 'All town news', href: `${T}/our-community/news` };
 
 export const BOARDS: LinkItem[] = [
   { title: 'Board of Education', href: `${T}/government/board-of-education` },

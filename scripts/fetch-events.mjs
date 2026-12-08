@@ -11,11 +11,11 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseIcs, zonedTimeToUtc } from './ics.mjs';
 import { SOURCES } from './event-sources.mjs';
+import { cleanText, get, TZ, UA } from './fetch-util.mjs';
+import { updateNews } from './fetch-news.mjs';
 
-const TZ = 'America/New_York';
 const DAYS_BACK = 1;
 const DAYS_AHEAD = 120;
-const UA = 'EllingtonHub community calendar';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outFile = resolve(root, 'public/data/events.json');
@@ -25,30 +25,6 @@ const now = new Date();
 const windowStart = new Date(now.getTime() - DAYS_BACK * 864e5);
 const windowEnd = new Date(now.getTime() + DAYS_AHEAD * 864e5);
 const ymd = (d) => d.toLocaleDateString('en-CA', { timeZone: TZ }); // YYYY-MM-DD
-
-async function get(url, accept) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: accept } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res;
-}
-
-function cleanText(s = '', max = 700) {
-  const text = s
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-  return text.length > max ? text.slice(0, max).replace(/\s+\S*$/, '') + '…' : text;
-}
 
 function inWindow(ev) {
   const start = ev.allDay ? new Date(`${ev.start}T12:00:00Z`) : new Date(ev.start);
@@ -353,4 +329,8 @@ if (programsOut) {
   await writeFile(programsFile, JSON.stringify(programsOut) + '\n');
   console.log(`Wrote ${programsOut.programs.length} programs to ${programsFile}`);
 }
+
+// Town news (public/data/news.json) rides along on the same scheduled run.
+await updateNews(resolve(root, 'public/data/news.json'));
+
 if (sourcesOut.every((s) => !s.ok)) process.exitCode = 1;
