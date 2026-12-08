@@ -4,7 +4,8 @@
 // - Built assets (hashed file names) and icons: cache first.
 // It also shows push notifications, for people who turn them on (About page).
 const CACHE = 'ellingtonhub-v2';
-// Push settings written by the app (src/lib/push.ts); kept across versions.
+// Settings written by the app (push settings from src/lib/push.ts, Smellington
+// mode from src/lib/brand.ts); kept across versions.
 const SETTINGS = 'ellingtonhub-settings';
 const SCOPE = self.registration.scope;
 const SHELL = SCOPE; // index.html served at the scope root
@@ -60,6 +61,15 @@ async function cacheFirst(req) {
 // Payload from the push service: { topic, title, body, url }. The tag is the
 // topic, so a newer notification on the same topic replaces the older one.
 
+// With Smellington mode on (saved by src/lib/brand.ts), the notification gets
+// the cow icon and every "Ellington" reads "Smellington", as in the app
+// (keep in step with smellify() in src/lib/smellify.ts).
+const ADDRESS = /@|:\/\/|^www\.|\.(com|org|gov|net|edu|us|info|io)\b/i;
+const smellify = (text) =>
+  text.replace(/\S*(Ellington|ELLINGTON)\S*/g, (word) =>
+    ADDRESS.test(word) ? word : word.replace(/\bEllington/g, 'Smellington').replace(/\bELLINGTON/g, 'SMELLINGTON'),
+  );
+
 self.addEventListener('push', (event) => {
   let data = {};
   try {
@@ -68,13 +78,17 @@ self.addEventListener('push', (event) => {
     data = { body: event.data?.text() };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'EllingtonHub', {
-      body: data.body || '',
-      icon: `${SCOPE}icons/icon-192.png`,
-      tag: data.topic || 'ellingtonhub',
-      renotify: true,
-      data: { url: data.url || SCOPE },
-    }),
+    (async () => {
+      const smell = !!(await (await caches.open(SETTINGS)).match('smellington').catch(() => null));
+      const name = (text) => (smell ? smellify(text) : text);
+      await self.registration.showNotification(name(data.title || 'EllingtonHub'), {
+        body: name(data.body || ''),
+        icon: `${SCOPE}icons/${smell ? 'cow' : 'icon'}-192.png`,
+        tag: data.topic || 'ellingtonhub',
+        renotify: true,
+        data: { url: data.url || SCOPE },
+      });
+    })(),
   );
 });
 

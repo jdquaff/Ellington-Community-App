@@ -16,7 +16,10 @@ export default function AboutPage() {
           <img src={brandFor(true).icon} alt="" width={44} height={44} />
           <div className="setting-text">
             <h3 id="smellington-label">Smellington mode</h3>
-            <p className="muted small">Swaps the barn for a cow and renames the app SmellingtonHub. For anyone who knows what Ellington smells like in spring.</p>
+            <p className="muted small" data-smellington="keep">
+              Swaps the barn for a cow and turns every “Ellington” in the app into “Smellington”. For anyone who knows what Ellington smells like in
+              spring.
+            </p>
           </div>
           <button
             role="switch"
