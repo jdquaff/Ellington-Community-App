@@ -11,9 +11,6 @@ export type Brand = { smellington: boolean; name: string; icon: string };
 
 const BASE = import.meta.env.BASE_URL;
 const KEY = 'smellington';
-// Read by the service worker, which can't read localStorage, to rename push
-// notifications too. Same cache as the push settings in push.ts.
-const SETTINGS_CACHE = 'ellingtonhub-settings';
 const listeners = new Set<() => void>();
 let smellington = readJson<boolean>(KEY, false);
 
@@ -57,15 +54,4 @@ export function applyBrandToDocument() {
   setAttr('meta[name="apple-mobile-web-app-title"]', 'content', name);
   setAttr('meta[name="application-name"]', 'content', name);
   setSmellify(on);
-  shareWithServiceWorker(on);
-}
-
-async function shareWithServiceWorker(on: boolean) {
-  try {
-    const cache = await caches.open(SETTINGS_CACHE);
-    if (on) await cache.put('smellington', new Response('true'));
-    else await cache.delete('smellington');
-  } catch {
-    /* no Cache API: notifications just keep the real name */
-  }
 }

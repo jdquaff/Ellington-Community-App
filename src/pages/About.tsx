@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
-import { NotificationSettings } from '../components/NotificationSettings';
 import { TOWN } from '../config';
 import { brandFor, setSmellington, useBrand } from '../lib/brand';
 import { useEvents } from '../lib/events';
-import { pushConfigured } from '../lib/push';
 
 export default function AboutPage() {
   const { feed } = useEvents();
@@ -36,8 +34,6 @@ export default function AboutPage() {
           from your home screen and add it again.
         </p>
       </section>
-
-      <NotificationSettings />
 
       <section className="card pad prose">
         <h2>About {brand.name}</h2>
@@ -81,14 +77,6 @@ export default function AboutPage() {
           The forecast comes straight from the National Weather Service, and town news pictures load from the Town website’s image service. Like any
           website, those services see your device’s internet address. Nothing else about you is sent.
         </p>
-        {pushConfigured && (
-          <p>
-            Notifications are off unless you turn them on. If you do, the topics you chose and your browser’s push address (an address and
-            encryption keys your browser’s push service — Apple, Google or Mozilla — gives this app, not your name or phone number) are stored
-            by {brand.name}’s notification service, which runs on Cloudflare. Messages are delivered through your browser’s push service.
-            Turning every switch off deletes what was stored.
-          </p>
-        )}
 
         <h3>Help improve it</h3>
         <p>
