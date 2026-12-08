@@ -4,9 +4,8 @@ A community app for **Ellington, Connecticut**: today's events, weather, trails,
 town contacts, school info and a local-history game, in one place that residents
 can add to their phone's home screen.
 
-It's an installable web app (PWA). It has no accounts, runs on any static host,
-and works offline once it has been opened. The app itself needs no server;
-optional push notifications use a small separate service in `push/`.
+It's an installable web app (PWA). It has no accounts and no server, runs on any
+static host, and works offline once it has been opened.
 
 ## What's in it
 
@@ -19,7 +18,7 @@ optional push notifications use a small separate service in `push/`.
 | **Schools** | School events for the next two weeks, every school with call/website buttons, district links | School calendars; `src/data/contacts.ts` |
 | **Contacts** | Emergency, Town Hall, schools and community numbers, with search and one-tap call/email/map/web | `src/data/contacts.ts` |
 | **Outdoors** | Town trails, land trust preserves, state forests and Crystal Lake, with directions and trail maps. **Sort by distance** asks for your location only when tapped and works out distances on the device | `src/data/places.ts` (coordinates from OpenStreetMap) |
-| **About & settings** | Privacy notes, data sources, opt-in **notifications** by topic (meetings cancelled or changed, town office closures, weather advisories, town news; shown only when a push service is configured), and **Smellington mode**: an optional switch that changes the icon to a cow, the name to SmellingtonHub (in the app, the browser tab, and on the home screen if it's switched on before the app is added there), and every "Ellington" in the app, its tab title and its notifications to "Smellington". Only the words on screen change: links, search and saved items still use the real name | `push/` and `scripts/diff-notify.mjs` for notifications; `src/lib/brand.ts`, `src/lib/smellify.ts`, `public/manifest-smellington.webmanifest`, `public/icons/cow*` |
+| **About & settings** | Privacy notes, data sources, and **Smellington mode**: an optional switch that changes the icon to a cow, the name to SmellingtonHub (in the app, the browser tab, and on the home screen if it's switched on before the app is added there), and every "Ellington" in the app and its tab title to "Smellington". Only the words on screen change: links, search and saved items still use the real name | `src/lib/brand.ts`, `src/lib/smellify.ts`, `public/manifest-smellington.webmanifest`, `public/icons/cow*` |
 
 ## Run it locally
 
@@ -110,23 +109,6 @@ description and link-preview tags, so deep links such as `/calendar` answer
 with HTTP 200. Page titles and descriptions live in `src/routes.json`; the app
 reads the same file. `404.html` is kept for unknown paths.
 
-## Notifications (optional)
-
-Residents can turn on notifications by topic on the About page: a meeting
-cancelled or changed, a new town office closure, a National Weather Service
-advisory, or new town news. Emergency alerts aren't sent; the app points to
-CT Alert for those.
-
-This is the one feature that needs a server: `push/` is a Cloudflare Worker
-that stores push subscriptions and sends notifications. Until it's deployed and
-`pushApi` and `vapidPublicKey` are set in `src/config.ts`, the app shows no
-notification settings. Setup steps are in [`push/README.md`](push/README.md).
-
-On each scheduled build, `scripts/diff-notify.mjs` compares the freshly
-fetched `events.json` and `news.json` with the copies on the live site and asks
-the push service to notify subscribers about what changed. The weather topic is
-sent by the Worker itself, which checks for new NWS alerts every 15 minutes.
-
 ## Keeping the information accurate
 
 All contact numbers, trail facts and history in `src/data/` were gathered in
@@ -142,7 +124,7 @@ tracker) to add a "Send a correction" link to the About page.
 ## Project layout
 
 ```
-scripts/            event and news fetchers, agenda links, notification diff (run at build time)
+scripts/            event and news fetchers, agenda links (run at build time)
 public/data/        events.json, programs.json and news.json produced by the fetcher
 public/sw.js        service worker (offline support)
 src/config.ts       town name, coordinates, weather grid
@@ -150,14 +132,11 @@ src/data/           contacts, places, explore game, links: edit these to update 
 src/lib/            events, weather, dates, local storage helpers
 src/components/     shared UI (header, tiles, weather card, event list, sheet)
 src/pages/          one file per section
-push/               optional push notification service (Cloudflare Worker)
 ```
 
 ## Ideas for later
 
 - Local business directory or a "shop local" rewards program (needs a small backend)
-- Notifications for school closings and delays (needs a machine-readable
-  source from the district)
 - In-app issue reporting with map pins, photos and status updates. Someone at
   Town Hall has to receive and close the requests, so this waits for a
   partnership with the Town; meanwhile Town Hall links to the Town's request page
