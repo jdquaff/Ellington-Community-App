@@ -75,8 +75,10 @@ export default function AboutPage() {
           sent anywhere or saved.
         </p>
         <p>
-          The forecast comes straight from the National Weather Service, and town news pictures load from the Town website’s image service. Like any
-          website, those services see your device’s internet address. Nothing else about you is sent.
+          The forecast comes straight from the National Weather Service, town news pictures load from the Town website’s image service, and visit
+          counts go to GoatCounter. Like any website, those services see your device’s internet address. GoatCounter doesn’t keep it: it uses it only
+          to look up your country and to avoid counting one visit twice. With each visit it records the page, the site that linked to it, and your
+          browser, operating system, language and screen width. Nothing else about you is sent.
         </p>
 
         <h3>Help improve it</h3>
