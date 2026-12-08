@@ -50,7 +50,7 @@ export default function AboutPage() {
         <ul>
           <li>Free for residents.</li>
           <li>Minimal data collection, never sold, no ads.</li>
-          <li>No business can pay to be listed higher or featured more than any other.</li>
+          <li>No paid placement for businesses.</li>
         </ul>
 
         <h3>Add it to your home screen</h3>
